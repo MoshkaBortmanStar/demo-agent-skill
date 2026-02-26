@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: demo-agent-skill
+
+logging:
+  level:
+    submarine.com.demoagentskill: INFO
+
+# ── Ollama — локальный сервер с OpenAI-совместимым API ─────────────────────────
+# Ollama поднимает /v1 endpoint на порту 11434 по умолчанию
+ollama:
+  # Для Ollama API-ключ не проверяется, но SDK требует непустое значение
+  api-key: ollama
+  base-url: http://localhost:11434/v1
+  # Имя модели которую ты загрузил в Ollama (ollama pull llama3.2)
+  model: gpt-oss:20b
+
+# ── Агент ──────────────────────────────────────────────────────────────────────
+agent:
+  # Максимальный размер одного чанка (в символах) при разбивке длинных сообщений
+  chunk-size: 500
