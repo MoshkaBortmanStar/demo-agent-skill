@@ -2,7 +2,7 @@ package submarine.com.demoagentskill.skill
 
 import com.openai.client.OpenAIClient
 import com.openai.models.chat.completions.ChatCompletionCreateParams
-import io.github.oshai.kotlinlogging.KLogging
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.core.annotation.Order
 import org.springframework.stereotype.Component
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Component
 class SummarySkill(
     private val openAiClient: OpenAIClient
 ) : AgentSkill {
-    companion object : KLogging()
+    private val logger = KotlinLogging.logger {}
 
     @Value("\${ollama.model}")
     private lateinit var model: String

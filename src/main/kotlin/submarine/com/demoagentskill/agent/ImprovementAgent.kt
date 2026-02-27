@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonClassDescription
 import com.fasterxml.jackson.annotation.JsonPropertyDescription
 import com.openai.client.OpenAIClient
 import com.openai.models.chat.completions.ChatCompletionCreateParams
-import io.github.oshai.kotlinlogging.KLogging
+import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.stereotype.Component
 import submarine.com.demoagentskill.model.ImprovementResponse
@@ -35,7 +35,7 @@ class ImprovementAgent(
     // Spring инжектит все реализации AgentSkill отсортированные по @Order
     private val skills: List<AgentSkill>
 ) {
-    companion object : KLogging()
+    private val logger = KotlinLogging.logger {}
 
     @Value("\${ollama.model}")
     private lateinit var model: String
