@@ -88,7 +88,7 @@
 
 ```mermaid
 graph TB
-    Client[HTTP-клиент\ncurl / Postman] -->|POST /api/improvements\n{fileName}| Controller
+    Client["HTTP-клиент\ncurl / Postman"] -->|"POST /api/improvements\n{fileName}"| Controller
 
     subgraph "Spring Boot Application"
         Controller[ImprovementController] -->|fileName| Agent
